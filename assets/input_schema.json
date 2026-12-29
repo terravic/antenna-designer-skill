@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/antenna-designer/input_schema.json",
+  "title": "Antenna Design Request",
+  "description": "Validated input parameters for the Antenna Designer Agent Skill.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "station_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "pattern": "^[A-Za-z0-9 _.-]+$",
+      "default": "SYNTH-DESIGN-01",
+      "description": "Synthetic, non-PII design identifier."
+    },
+    "antenna_type": {
+      "type": "string",
+      "enum": ["dipole", "inverted_v", "vertical", "efhw", "nvis", "yagi", "ocfd", "delta_loop", "linked_wire"],
+      "default": "dipole"
+    },
+    "band": {
+      "type": "string",
+      "enum": ["160m", "80m", "60m", "40m", "30m", "20m", "17m", "15m", "12m", "10m", "6m", "2m", "1.25m", "70cm"],
+      "default": "40m"
+    },
+    "frequency_mhz": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "Optional design frequency in MHz; defaults to band center."
+    },
+    "height_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 300.0,
+      "description": "Mount or apex height above ground in meters."
+    },
+    "power_watts": {
+      "type": "number",
+      "exclusiveMinimum": 0.0,
+      "maximum": 1500.0,
+      "default": 100.0
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["SSB", "CW", "FT8", "RTTY", "FM", "AM"],
+      "default": "SSB"
+    },
+    "ground_type": {
+      "type": "string",
+      "enum": ["free_space", "perfect", "salt_water", "very_good", "good", "average", "poor", "very_poor"],
+      "default": "average"
+    },
+    "propagation_mode": {
+      "type": "string",
+      "enum": ["general", "nvis", "dx", "regional", "local_los"],
+      "default": "general"
+    },
+    "feedline_type": {
+      "type": "string",
+      "enum": ["ideal", "RG-58", "RG-8X", "RG-213", "LMR-400", "LMR-600", "450_ladder_line", "300_twin_lead"],
+      "default": "LMR-400"
+    },
+    "feedline_length_m": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 500.0,
+      "default": 20.0
+    },
+    "wire_gauge": {
+      "type": "string",
+      "enum": ["AWG_26", "AWG_22", "AWG_18", "AWG_16", "AWG_14", "AWG_12", "AL_12_7MM", "AL_19_1MM", "AL_25_4MM"],
+      "default": "AWG_14"
+    },
+    "azimuth_deg": {
+      "type": "number",
+      "default": 0.0,
+      "description": "Antenna broadside / boom heading in degrees clockwise from North."
+    },
+    "yagi_elements": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 8,
+      "default": 3
+    },
+    "yagi_match_ratio": {
+      "type": "string",
+      "enum": ["auto", "1:1", "1:2", "1:3", "1:4", "2:1", "4:1"],
+      "default": "1:2"
+    },
+    "yagi_custom_elements": {
+      "type": ["array", "null"],
+      "minItems": 2,
+      "maxItems": 12,
+      "description": "Optional custom Yagi element array supporting multiple driven elements, per-element lengths, positions, diameters, and feed phase/amplitude.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role", "length_m", "position_m", "diameter_mm"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[ -;=?-~]+$" },
+          "role": { "type": "string", "enum": ["reflector", "driven", "director"] },
+          "length_m": { "type": "number", "minimum": 0.05, "maximum": 160.0 },
+          "position_m": { "type": "number", "minimum": -200.0, "maximum": 200.0 },
+          "diameter_mm": { "type": "number", "minimum": 0.2, "maximum": 200.0 },
+          "feed_amp": { "type": "number", "minimum": 0.0, "maximum": 10.0, "default": 1.0 },
+          "feed_phase_deg": { "type": "number", "minimum": -360.0, "maximum": 360.0, "default": 0.0 }
+        }
+      }
+    },
+    "linked_feed_mode": {
+      "type": "string",
+      "enum": ["end_fed", "center_fed"],
+      "default": "end_fed"
+    },
+    "linked_total_length_m": {
+      "type": ["number", "null"],
+      "minimum": 1.0,
+      "maximum": 160.0
+    },
+    "linked_active_length_m": {
+      "type": ["number", "null"],
+      "minimum": 0.5,
+      "maximum": 160.0
+    },
+    "linked_insulator_gap_m": {
+      "type": "number",
+      "minimum": 0.005,
+      "maximum": 0.25,
+      "default": 0.025
+    },
+    "linked_tap_positions_m": {
+      "type": ["array", "null"],
+      "maxItems": 12,
+      "items": { "type": "number", "minimum": 0.5, "maximum": 160.0 }
+    },
+    "radial_count": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 120,
+      "default": 16
+    },
+    "apex_angle_deg": {
+      "type": "number",
+      "minimum": 60.0,
+      "maximum": 175.0,
+      "default": 120.0
+    },
+    "nvis_reflector": {
+      "type": "boolean",
+      "default": false
+    },
+    "loop_orientation": {
+      "type": "string",
+      "enum": ["horizontal", "vertical"],
+      "default": "horizontal"
+    },
+    "velocity_factor": {
+      "type": "number",
+      "minimum": 0.5,
+      "maximum": 1.0,
+      "default": 0.95
+    },
+    "system_z0_ohm": {
+      "type": "number",
+      "minimum": 10.0,
+      "maximum": 600.0,
+      "default": 50.0
+    },
+    "sweep_points": {
+      "type": "integer",
+      "minimum": 21,
+      "maximum": 401,
+      "default": 101
+    },
+    "grid_step_deg": {
+      "type": "integer",
+      "enum": [3, 5, 6, 10],
+      "default": 5
+    },
+    "compare": {
+      "type": "object",
+      "description": "Optional partial override object defining a secondary comparison antenna."
+    }
+  }
+}

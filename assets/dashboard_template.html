@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__PAGE_TITLE__</title>
+  <style>/*__INLINE_CSS__*/</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="brand-title" id="header-title">Antenna Designer</h1>
+      <div class="brand-subtitle" id="header-subtitle">Loading empirical model bundle...</div>
+    </div>
+    <div class="topbar-right">
+      <div class="theme-switcher" role="group" aria-label="Theme mode selector">
+        <button type="button" class="theme-btn" id="theme-btn-light" title="Light Theme" aria-label="Light Theme" data-theme-mode="light" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="12" y1="2" x2="12" y2="5"></line>
+            <line x1="12" y1="19" x2="12" y2="22"></line>
+            <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+            <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+            <line x1="2" y1="12" x2="5" y2="12"></line>
+            <line x1="19" y1="12" x2="22" y2="12"></line>
+            <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+            <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+          </svg>
+        </button>
+        <button type="button" class="theme-btn" id="theme-btn-dark" title="Dark Theme" aria-label="Dark Theme" data-theme-mode="dark" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button type="button" class="theme-btn" id="theme-btn-system" title="System Theme" aria-label="System Theme" data-theme-mode="system" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel" id="sec-overview" aria-label="Configuration and library controls">
+      <div class="library-bar" id="library-preset-row">
+        <div class="field filter-field">
+          <label for="filter-design-band">Band</label>
+          <select id="filter-design-band" aria-label="Filter designs by band"></select>
+        </div>
+        <div class="field filter-field">
+          <label for="filter-design-type">Type</label>
+          <select id="filter-design-type" aria-label="Filter designs by antenna type"></select>
+        </div>
+        <div class="field library-select-field">
+          <label for="ctrl-design-preset">Saved / Predefined Antenna</label>
+          <select id="ctrl-design-preset" aria-label="Select predefined or custom antenna design"></select>
+        </div>
+        <div class="toolbar">
+          <button type="button" class="btn primary" id="btn-design-new">New</button>
+          <button type="button" class="btn" id="btn-design-edit">Edit</button>
+          <button type="button" class="btn" id="btn-design-duplicate">Duplicate</button>
+          <button type="button" class="btn danger" id="btn-design-delete">Delete</button>
+          <button type="button" class="btn" id="btn-design-import">Import JSON</button>
+          <button type="button" class="btn" id="btn-design-export">Export JSON</button>
+          <button type="button" class="btn" id="btn-design-export-all">Export Library</button>
+          <button type="button" class="btn" id="btn-toggle-strip" aria-expanded="false">Controls</button>
+          <input type="file" id="input-design-import" accept=".json,application/json" class="hidden">
+        </div>
+      </div>
+      <div class="library-notice" id="library-notice">Select a predefined or custom design, or click New / Duplicate to create one.</div>
+
+      <div class="special-bar hidden" id="linked-wire-bar">
+        <span class="preset-label">Linked Wire Connector</span>
+        <span class="mono" id="linked-bar-stats">Total: - | Active: - | Tail: -</span>
+        <div class="toolbar" id="linked-tap-buttons"></div>
+        <label>Active <input type="range" id="slider-linked-active" min="1" max="20.2" step="0.05" value="10"> <span class="mono" id="val-linked-active">10.00 m (32.8 ft)</span></label>
+        <button type="button" class="btn primary" id="btn-linked-apply">Apply Tap</button>
+      </div>
+
+      <div id="quick-strip-wrap" class="hidden">
+        <div class="control-strip">
+        <div class="field">
+          <label for="ctrl-antenna">Base Topology</label>
+          <select id="ctrl-antenna"></select>
+        </div>
+        <div class="field">
+          <label for="ctrl-band">Band</label>
+          <select id="ctrl-band"></select>
+        </div>
+        <div class="field">
+          <label for="ctrl-freq">Frequency (MHz)</label>
+          <input type="number" id="ctrl-freq" min="0.5" max="1000" step="0.001">
+        </div>
+        <div class="field">
+          <label for="ctrl-propagation">Propagation Mode</label>
+          <select id="ctrl-propagation"></select>
+        </div>
+        <div class="field">
+          <label for="ctrl-ground">Ground Model</label>
+          <select id="ctrl-ground"></select>
+        </div>
+        <div class="field">
+          <label for="ctrl-height">Height (m)</label>
+          <input type="number" id="ctrl-height" min="0" max="300" step="0.5">
+          <span class="field-hint" id="hint-ctrl-height"></span>
+        </div>
+        <div class="field">
+          <label for="ctrl-power">TX Power PEP (W)</label>
+          <input type="number" id="ctrl-power" min="0.5" max="1500" step="1">
+        </div>
+        <div class="field">
+          <label for="ctrl-mode">Emission Mode</label>
+          <select id="ctrl-mode"></select>
+        </div>
+        <div class="field">
+          <label for="ctrl-feedline">Feedline</label>
+          <select id="ctrl-feedline"></select>
+        </div>
+        <div class="field">
+          <button type="button" class="btn primary" id="btn-run-sim">Apply / Recompute</button>
+        </div>
+      </div>
+
+      <div class="preset-row" id="power-preset-row">
+        <span class="preset-label">Power Presets (Live Scale)</span>
+      </div>
+      <div class="cli-hint">
+        <span class="cli-code" id="cli-command-preview"></span>
+        <button type="button" class="btn" id="btn-copy-cli">Copy CLI</button>
+      </div>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="design-editor-panel" aria-label="Antenna design editor">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2 class="panel-title" id="editor-title">New Antenna Design</h2>
+          <div class="panel-meta" id="editor-subtitle">Saved locally as one JSON file per design (designs/&lt;id&gt;.json when served live, or browser localStorage + download offline).</div>
+        </div>
+        <div class="toolbar">
+          <span class="badge nominal" id="editor-source-badge">custom</span>
+        </div>
+      </div>
+      <div class="editor-error hidden" id="editor-error" role="alert"></div>
+
+      <div class="editor-section">
+        <div class="editor-section-title">Identity and Sharing Metadata</div>
+        <div class="editor-grid">
+          <div class="field span-ed-2">
+            <label for="ed-name">Design Name</label>
+            <input type="text" id="ed-name" maxlength="80" placeholder="e.g. 40m Field Day Dipole">
+          </div>
+          <div class="field">
+            <label for="ed-id">Design ID (filename slug)</label>
+            <input type="text" id="ed-id" maxlength="63" placeholder="e.g. 40m-field-day-dipole">
+          </div>
+          <div class="field">
+            <label for="ed-station-label">Station Label (synthetic)</label>
+            <input type="text" id="ed-station-label" maxlength="64" placeholder="SYNTH-CUSTOM-01">
+          </div>
+          <div class="field">
+            <label for="ed-tags">Tags (comma-separated)</label>
+            <input type="text" id="ed-tags" placeholder="hf, 40m, portable">
+          </div>
+          <div class="field span-ed-full">
+            <label for="ed-description">Description / Notes</label>
+            <textarea id="ed-description" rows="2" maxlength="500" placeholder="Optional construction, mast, or sharing notes (avoid personal callsigns or addresses)."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-section-title">Core RF Parameters</div>
+        <div class="editor-grid">
+          <div class="field">
+            <label for="ed-antenna">Base Topology</label>
+            <select id="ed-antenna"></select>
+          </div>
+          <div class="field">
+            <label for="ed-band">Band</label>
+            <select id="ed-band"></select>
+          </div>
+          <div class="field">
+            <label for="ed-freq">Frequency (MHz)</label>
+            <input type="number" id="ed-freq" min="0.5" max="1000" step="0.001">
+            <span class="field-hint" id="ed-band-hint"></span>
+          </div>
+          <div class="field">
+            <label for="ed-propagation">Propagation Mode</label>
+            <select id="ed-propagation"></select>
+          </div>
+          <div class="field">
+            <label for="ed-power">TX Power PEP (W)</label>
+            <input type="number" id="ed-power" min="0.1" max="1500" step="1">
+          </div>
+          <div class="field">
+            <label for="ed-mode">Emission Mode</label>
+            <select id="ed-mode"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section">
+        <div class="editor-section-title">Installation, Conductor, and Feedline</div>
+        <div class="editor-grid">
+          <div class="field">
+            <label for="ed-height">Mount / Apex Height</label>
+            <input type="number" id="ed-height" min="0" max="984" step="0.1">
+            <span class="field-hint" id="hint-ed-height"></span>
+          </div>
+          <div class="field">
+            <label for="ed-height-unit">Height Units</label>
+            <select id="ed-height-unit">
+              <option value="m">Meters (m)</option>
+              <option value="ft">Feet (ft)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-ground">Ground Model</label>
+            <select id="ed-ground"></select>
+          </div>
+          <div class="field">
+            <label for="ed-azimuth">Heading Azimuth (deg)</label>
+            <input type="number" id="ed-azimuth" min="0" max="359" step="1">
+          </div>
+          <div class="field">
+            <label for="ed-wire">Conductor / Wire Gauge</label>
+            <select id="ed-wire"></select>
+          </div>
+          <div class="field">
+            <label for="ed-feedline">Feedline Type</label>
+            <select id="ed-feedline"></select>
+          </div>
+          <div class="field">
+            <label for="ed-feedline-len">Feedline Length (m)</label>
+            <input type="number" id="ed-feedline-len" min="0" max="500" step="0.5">
+            <span class="field-hint" id="hint-ed-feedline"></span>
+          </div>
+          <div class="field">
+            <label for="ed-vf">Velocity Factor</label>
+            <input type="number" id="ed-vf" min="0.5" max="1.0" step="0.01">
+          </div>
+          <div class="field">
+            <label for="ed-z0">Reference Z0 (ohm)</label>
+            <input type="number" id="ed-z0" min="10" max="600" step="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="editor-section" id="ed-topo-group">
+        <div class="editor-section-title">Topology-Specific Parameters</div>
+        <div class="editor-grid">
+          <div class="field" data-topo="yagi">
+            <label for="ed-yagi-el">Yagi Elements (2-8)</label>
+            <input type="number" id="ed-yagi-el" min="2" max="8" step="1">
+          </div>
+          <div class="field" data-topo="yagi">
+            <label for="ed-yagi-match">Yagi Match Ratio</label>
+            <select id="ed-yagi-match">
+              <option value="auto">Auto (nearest Z0)</option>
+              <option value="1:1">1:1 Direct</option>
+              <option value="1:2">1:2 Step-Up</option>
+              <option value="1:3">1:3 Step-Up</option>
+              <option value="1:4">1:4 Step-Up</option>
+              <option value="2:1">2:1 Step-Down</option>
+              <option value="4:1">4:1 Step-Down</option>
+            </select>
+          </div>
+          <div class="field" data-topo="linked_wire">
+            <label for="ed-linked-mode">Feed Mode</label>
+            <select id="ed-linked-mode">
+              <option value="end_fed">End-Fed (49:1 Unun)</option>
+              <option value="center_fed">Center-Fed (1:1 Balun)</option>
+            </select>
+          </div>
+          <div class="field" data-topo="linked_wire">
+            <label for="ed-linked-total">Total Wire Length (m)</label>
+            <input type="number" id="ed-linked-total" min="1" max="160" step="0.05">
+            <span class="field-hint" id="hint-ed-linked-total"></span>
+          </div>
+          <div class="field" data-topo="linked_wire">
+            <label for="ed-linked-active">Active Radiating Length (m)</label>
+            <input type="number" id="ed-linked-active" min="0.5" max="160" step="0.05">
+            <span class="field-hint" id="hint-ed-linked-active"></span>
+          </div>
+          <div class="field" data-topo="linked_wire">
+            <label for="ed-linked-gap">Insulator Gap (m)</label>
+            <input type="number" id="ed-linked-gap" min="0.005" max="0.25" step="0.005">
+          </div>
+          <div class="field" data-topo="vertical">
+            <label for="ed-radials">Ground Radials (1-120)</label>
+            <input type="number" id="ed-radials" min="1" max="120" step="1">
+          </div>
+          <div class="field" data-topo="inverted_v">
+            <label for="ed-apex">Apex Angle (60-175 deg)</label>
+            <input type="number" id="ed-apex" min="60" max="175" step="1">
+          </div>
+          <div class="field" data-topo="nvis">
+            <label for="ed-nvis-ref">Passive Ground Reflector</label>
+            <select id="ed-nvis-ref">
+              <option value="false">Disabled</option>
+              <option value="true">Enabled</option>
+            </select>
+          </div>
+          <div class="field" data-topo="delta_loop">
+            <label for="ed-loop-orient">Loop Orientation</label>
+            <select id="ed-loop-orient">
+              <option value="horizontal">Horizontal</option>
+              <option value="vertical">Vertical</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <details class="editor-advanced">
+        <summary>Advanced Solver and Comparison Settings</summary>
+        <div class="editor-grid" style="margin-top:8px;">
+          <div class="field">
+            <label for="ed-sweep-points">Sweep Points (21-401)</label>
+            <input type="number" id="ed-sweep-points" min="21" max="401" step="10">
+          </div>
+          <div class="field">
+            <label for="ed-grid-step">3D Grid Step (deg)</label>
+            <select id="ed-grid-step">
+              <option value="3">3 deg (fine)</option>
+              <option value="5">5 deg (default)</option>
+              <option value="6">6 deg (fast)</option>
+              <option value="10">10 deg (coarse)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ed-compare-id">Compare Against (live mode)</label>
+            <select id="ed-compare-id"></select>
+          </div>
+        </div>
+      </details>
+
+      <div class="toolbar editor-actions">
+        <button type="button" class="btn primary" id="btn-ed-save-run">Save and Simulate</button>
+        <button type="button" class="btn" id="btn-ed-save">Save Only</button>
+        <button type="button" class="btn" id="btn-ed-download">Download JSON</button>
+        <button type="button" class="btn" id="btn-ed-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Key antenna metrics">
+      <div class="kpi">
+        <div class="kpi-label">Peak Gain</div>
+        <div class="kpi-value" id="kpi-gain">-</div>
+        <div class="kpi-sub" id="kpi-gain-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Feedpoint Impedance</div>
+        <div class="kpi-value" id="kpi-z">-</div>
+        <div class="kpi-sub" id="kpi-z-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Radiation Efficiency</div>
+        <div class="kpi-value" id="kpi-eff">-</div>
+        <div class="kpi-sub" id="kpi-eff-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">F/B Ratio and 2:1 BW</div>
+        <div class="kpi-value" id="kpi-fb">-</div>
+        <div class="kpi-sub" id="kpi-fb-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Peak EIRP (PEP)</div>
+        <div class="kpi-value" id="kpi-eirp">-</div>
+        <div class="kpi-sub" id="kpi-eirp-sub">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">OET-65 Safe Distance</div>
+        <div class="kpi-value" id="kpi-mpe">-</div>
+        <div class="kpi-sub" id="kpi-mpe-sub">-</div>
+      </div>
+    </section>
+
+    <div class="tab-bar" id="dashboard-tabs" role="tablist" aria-label="Analysis views">
+      <button type="button" class="tab-btn active" role="tab" id="tab-btn-3d" data-tab="3d" aria-selected="true" aria-controls="panel-3d">3D Pattern</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-polar" data-tab="polar" aria-selected="false" aria-controls="panel-polar">2D Polar and Height</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-impedance" data-tab="impedance" aria-selected="false" aria-controls="panel-impedance">Impedance and SWR</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-geometry" data-tab="geometry" aria-selected="false" aria-controls="panel-geometry">Geometry and Power</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-propagation" data-tab="propagation" aria-selected="false" aria-controls="panel-propagation">Propagation</button>
+      <button type="button" class="tab-btn" role="tab" id="tab-btn-library" data-tab="library" aria-selected="false" aria-controls="panel-library">Library and Exports</button>
+    </div>
+
+    <section class="bento-grid" id="panel-3d" role="tabpanel" aria-labelledby="tab-btn-3d">
+      <article class="panel span-8" data-chart-panel="pattern-3d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">3D Far-Field Radiation Pattern</h2>
+            <div class="panel-meta" id="meta-3d">Renderer: initializing...</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="pattern3d" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="pattern3d" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="pattern3d" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="pattern3d" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+            <button type="button" class="btn" id="btn-3d-iso">Iso</button>
+            <button type="button" class="btn" id="btn-3d-top">Top</button>
+            <button type="button" class="btn" id="btn-3d-side">Side</button>
+            <button type="button" class="btn" id="btn-3d-front">Front</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label>Scale
+            <select id="opt-3d-scale">
+              <option value="arrl">ARRL Log</option>
+              <option value="dbi">Linear dBi</option>
+              <option value="power">Relative Power</option>
+            </select>
+          </label>
+          <label>Surface
+            <select id="opt-3d-surface">
+              <option value="both">Solid + Mesh</option>
+              <option value="solid">Solid Shaded</option>
+              <option value="wire">Wireframe</option>
+            </select>
+          </label>
+          <label>Polarization
+            <select id="opt-3d-pol">
+              <option value="total">Total</option>
+              <option value="h">Horizontal</option>
+              <option value="v">Vertical</option>
+            </select>
+          </label>
+          <label>Engine
+            <select id="opt-3d-engine">
+              <option value="auto">Auto (WebGL)</option>
+              <option value="software">Software 3D</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="opt-3d-wires" checked> Wires</label>
+          <label><input type="checkbox" id="opt-3d-ground" checked> Ground</label>
+          <label><input type="checkbox" id="opt-3d-slices" checked> Slice Planes</label>
+          <label><input type="checkbox" id="opt-3d-compare" checked> Compare</label>
+          <label id="wrap-height-3d" class="hidden">Height <input type="range" id="slider-height-3d" min="0" max="8" step="1" value="5"> <span id="val-height-3d">-</span></label>
+        </div>
+        <div class="viewport-wrap tall" id="wrap-pattern3d">
+          <canvas id="canvas-pattern3d-gl"></canvas>
+          <canvas id="canvas-pattern3d-2d"></canvas>
+          <canvas id="canvas-pattern3d-hud" class="hud-canvas"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-pattern3d">Drag to orbit, scroll to zoom, hover surface for directional gain.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>Low</span>
+            <span><i class="swatch" style="background:#4F46E5"></i>Mid</span>
+            <span><i class="swatch" style="background:#D97706"></i>High</span>
+            <span><i class="swatch" style="background:#E11D48"></i>Peak</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-4">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Diagnostics and Compliance</h2>
+            <div class="panel-meta">FCC Part 97, OET-65, and physical checks</div>
+          </div>
+        </div>
+        <div class="diag-list" id="diagnostics-list"></div>
+      </article>
+    </section>
+
+    <section class="bento-grid hidden" id="panel-polar" role="tabpanel" aria-labelledby="tab-btn-polar">
+      <article class="panel span-6" data-chart-panel="azimuth-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">2D Azimuth Radiation Pattern</h2>
+            <div class="panel-meta" id="meta-az">Horizontal slice</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="azimuth" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="azimuth" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="azimuth" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="azimuth" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label>Elevation Slice <input type="range" id="slider-az-elev" min="0" max="90" step="5" value="30"> <span id="val-az-elev">30 deg</span></label>
+          <label>Scale
+            <select id="opt-az-scale">
+              <option value="arrl">ARRL Log</option>
+              <option value="linear">Linear dB</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="opt-az-hv"> H/V Split</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-azimuth">
+          <canvas id="canvas-azimuth"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-azimuth">Drag to rotate compass, scroll to zoom.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>Primary</span>
+            <span><i class="swatch dashed" style="border-color:#4F46E5"></i>Compare</span>
+            <span><i class="swatch" style="background:#059669"></i>-3 dB Beam</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-6" data-chart-panel="elevation-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">2D Elevation Radiation Pattern</h2>
+            <div class="panel-meta" id="meta-el">Vertical slice with propagation window</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="elevation" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="elevation" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="elevation" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="elevation" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label>Azimuth Cut <input type="range" id="slider-el-az" min="0" max="355" step="5" value="0"> <span id="val-el-az">0 deg</span></label>
+          <label>Scale
+            <select id="opt-el-scale">
+              <option value="arrl">ARRL Log</option>
+              <option value="linear">Linear dB</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="opt-el-hv"> H/V Split</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-elevation">
+          <canvas id="canvas-elevation"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-elevation">Scroll to zoom, drag to pan, Auto-Rotate sweeps azimuth cut.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>Primary</span>
+            <span><i class="swatch dashed" style="border-color:#4F46E5"></i>Compare</span>
+            <span><i class="swatch" style="background:#D97706"></i>Target Window</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-12" id="height-sweep-panel" data-chart-panel="heightsweep-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Height and NVIS Pattern Explorer (Figure-8 to Omnidirectional)</h2>
+            <div class="panel-meta" id="meta-heightsweep">Drag the height slider to morph the 3D and 2D radiation patterns across 0.10 to 1.00 wavelengths</div>
+          </div>
+          <div class="toolbar">
+            <span class="badge nominal" id="badge-pattern-shape">-</span>
+            <button type="button" class="btn" data-chart="heightsweep" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="heightsweep" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="heightsweep" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="heightsweep" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar" id="height-slider-bar">
+          <label>Height Snapshot <input type="range" id="slider-height-sweep" min="0" max="8" step="1" value="5"> <span id="val-height-sweep">-</span></label>
+          <div class="toolbar" id="height-preset-buttons"></div>
+          <label>Exact (m) <input type="number" id="input-height-exact" min="0.5" max="300" step="0.5" style="width:76px;"> <span class="mono" id="hint-height-exact"></span></label>
+          <button type="button" class="btn primary" id="btn-height-apply">Recompute Height</button>
+        </div>
+        <div class="viewport-wrap short" id="wrap-heightsweep">
+          <canvas id="canvas-heightsweep"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-heightsweep">Click any point on the chart or drag the slider to inspect pattern transition.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#D97706"></i>Takeoff (deg)</span>
+            <span><i class="swatch" style="background:#059669"></i>NVIS Capture (%)</span>
+            <span><i class="swatch" style="background:#0D9488"></i>F/S Ratio (dB)</span>
+          </span>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-heightsweep">
+            <thead>
+              <tr>
+                <th class="num">Height (lambda)</th>
+                <th class="num">Height (m / ft)</th>
+                <th class="num">Gain (dBi)</th>
+                <th class="num">Takeoff (deg)</th>
+                <th class="num">F/S (dB)</th>
+                <th class="num">NVIS %</th>
+                <th class="num">Z (ohm)</th>
+                <th class="num">VSWR</th>
+                <th>Pattern Shape</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="bento-grid hidden" id="panel-impedance" role="tabpanel" aria-labelledby="tab-btn-impedance">
+      <article class="panel span-4" data-chart-panel="smith-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Smith Chart (Normalized Z0)</h2>
+            <div class="panel-meta" id="meta-smith">Constant R/X with VSWR rings</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="smith" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="smith" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="smith" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="smith" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label><input type="checkbox" id="opt-smith-admittance"> Admittance Grid</label>
+          <label><input type="checkbox" id="opt-smith-s1p" checked> Measured .s1p</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-smith">
+          <canvas id="canvas-smith"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-smith">Hover locus for Z, Gamma, and VSWR.</span>
+        </div>
+      </article>
+
+      <article class="panel span-4" data-chart-panel="swr-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">VSWR and Return Loss Sweep</h2>
+            <div class="panel-meta" id="meta-swr">Full-band sweep</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="swr" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="swr" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="swr" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="swr" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label><input type="checkbox" id="opt-swr-input"> Feedline Input VSWR</label>
+          <label><input type="checkbox" id="opt-swr-rl" checked> Return Loss</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-swr">
+          <canvas id="canvas-swr"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-swr">Hover to inspect frequency point.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>VSWR</span>
+            <span><i class="swatch" style="background:#4F46E5"></i>RL (dB)</span>
+            <span><i class="swatch" style="background:#D97706"></i>.s1p</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-4" data-chart-panel="impedance-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Complex Feedpoint Impedance</h2>
+            <div class="panel-meta" id="meta-imp">Resistance R and reactance X</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="impedance" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="impedance" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="impedance" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="impedance" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label><input type="checkbox" id="opt-imp-s1p" checked> Measured .s1p</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-impedance">
+          <canvas id="canvas-impedance"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-impedance">Synchronized with VSWR sweep cursor.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>R (ohm)</span>
+            <span><i class="swatch" style="background:#D97706"></i>X (ohm)</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-12">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">L-Network Impedance Matching Solutions</h2>
+            <div class="panel-meta" id="meta-matching">Component values at design frequency</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-matching">
+            <thead>
+              <tr>
+                <th>Topology</th>
+                <th>Shunt Side</th>
+                <th>Series Element</th>
+                <th>Shunt Element</th>
+                <th class="num">Q</th>
+                <th class="num">Est. Loss</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="bento-grid hidden" id="panel-geometry" role="tabpanel" aria-labelledby="tab-btn-geometry">
+      <article class="panel span-6" data-chart-panel="geometry-3d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">3D Structural Wire Geometry</h2>
+            <div class="panel-meta" id="meta-geom">Physical elements, mast, radials, and RF current envelope</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="geometry3d" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="geometry3d" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="geometry3d" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="geometry3d" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="subbar">
+          <label>Units
+            <select id="opt-geom-units">
+              <option value="both" selected>Both (m / ft)</option>
+              <option value="m">Meters (m)</option>
+              <option value="ft">Feet (ft)</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="opt-geom-current" checked> Current Envelope</label>
+          <label><input type="checkbox" id="opt-geom-labels" checked> Dimensions</label>
+        </div>
+        <div class="viewport-wrap" id="wrap-geometry3d">
+          <canvas id="canvas-geometry3d"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-geometry3d">Drag to orbit wire layout, scroll to zoom.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>Driven</span>
+            <span><i class="swatch" style="background:#4F46E5"></i>Reflector</span>
+            <span><i class="swatch" style="background:#059669"></i>Director</span>
+            <span><i class="swatch" style="background:#D97706"></i>Insulator</span>
+            <span><i class="swatch dashed" style="border-color:#787774"></i>Inactive Tail</span>
+            <span><i class="swatch" style="background:#E11D48"></i>Feed / Current</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-6" data-chart-panel="current-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Current and Voltage Standing Wave</h2>
+            <div class="panel-meta" id="meta-cv">Peak RF amplitude along primary driven element</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="current" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="current" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="current" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="current" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="viewport-wrap" id="wrap-current">
+          <canvas id="canvas-current"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-current">Scales live with TX Power PEP setting.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>Current (A pk)</span>
+            <span><i class="swatch" style="background:#E11D48"></i>Voltage (V pk)</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-12 hidden" id="yagi-builder-card">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Multi-Element Yagi Designer (2-12 Elements, Multi-Driven)</h2>
+            <div class="panel-meta" id="meta-yagi-builder">Edit lengths, boom positions, diameters, and driven element count/phase/amplitude</div>
+          </div>
+          <div class="toolbar">
+            <select id="yb-template" aria-label="Yagi starter template">
+              <option value="2">2-El Compact</option>
+              <option value="3" selected>3-El Standard</option>
+              <option value="4">4-El DX</option>
+              <option value="5">5-El Long Boom</option>
+              <option value="6">6-El Contest</option>
+              <option value="7">7-El Long</option>
+              <option value="8">8-El Max</option>
+              <option value="owa5">OWA 5-El (50 ohm)</option>
+              <option value="dual4">Dual-Driven 4-El</option>
+              <option value="hb9cv">HB9CV 2-El Dual</option>
+            </select>
+            <button type="button" class="btn" id="btn-yb-load-tpl">Load Template</button>
+            <select id="yb-units" aria-label="Yagi builder units">
+              <option value="m">Meters (m)</option>
+              <option value="ft">Feet (ft)</option>
+              <option value="wl">Wavelengths</option>
+            </select>
+            <select id="yb-match" aria-label="Yagi match ratio">
+              <option value="auto">Match: Auto</option>
+              <option value="1:1">1:1</option>
+              <option value="1:2">1:2</option>
+              <option value="1:3">1:3</option>
+              <option value="1:4">1:4</option>
+              <option value="2:1">2:1</option>
+              <option value="4:1">4:1</option>
+            </select>
+            <button type="button" class="btn" id="btn-yb-add-ref">+ Reflector</button>
+            <button type="button" class="btn" id="btn-yb-add-drv">+ Driven</button>
+            <button type="button" class="btn" id="btn-yb-add-dir">+ Director</button>
+            <input type="number" id="yb-scale" value="1.00" step="0.01" min="0.5" max="2.0" style="width:66px;" title="Length scale multiplier">
+            <button type="button" class="btn" id="btn-yb-scale">Scale Lengths</button>
+            <button type="button" class="btn primary" id="btn-yb-apply">Apply Yagi</button>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table yagi-table" id="table-yagi-builder">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th class="num" id="yb-col-len">Length (m)</th>
+                <th class="num" id="yb-col-pos">Boom Pos (m)</th>
+                <th class="num">Diam (mm)</th>
+                <th class="num">Feed Amp</th>
+                <th class="num">Phase (deg)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="data-table-wrap hidden" id="wrap-yagi-ports" style="margin-top:6px;">
+          <table class="data-table" id="table-yagi-ports">
+            <thead>
+              <tr>
+                <th>Driven Port</th>
+                <th class="num">Amp</th>
+                <th class="num">Phase (deg)</th>
+                <th class="num">Active R (ohm)</th>
+                <th class="num">Active X (ohm)</th>
+                <th class="num">|I| Rel</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel span-12 hidden" id="linked-segments-card">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Linked-Wire Segment Cut-List</h2>
+            <div class="panel-meta" id="meta-linked-segments">Connector taps along the fixed overall wire length</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-linked-segments">
+            <thead>
+              <tr>
+                <th class="num">Seg</th>
+                <th class="num">Start (m / ft)</th>
+                <th class="num">End (m / ft)</th>
+                <th class="num">Length (m)</th>
+                <th class="num">Length (ft)</th>
+                <th>Tap Band</th>
+                <th>State</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel span-6">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Physical Cut-List and Element Dimensions</h2>
+            <div class="panel-meta" id="meta-cutlist">Meters, feet, and solved RF excitation</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-cutlist">
+            <thead>
+              <tr>
+                <th>Element</th>
+                <th>Role</th>
+                <th class="num">Length (m)</th>
+                <th class="num">Length (ft)</th>
+                <th class="num">Height (m / ft)</th>
+                <th class="num">|I| Rel</th>
+                <th class="num">Phase (deg)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel span-6">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Power, Loss Budget, and RF Exposure</h2>
+            <div class="panel-meta">Exact SWR line loss and FCC OET-65 MPE estimates</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-power">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th class="num">Value</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="bento-grid hidden" id="panel-propagation" role="tabpanel" aria-labelledby="tab-btn-propagation">
+      <article class="panel span-6" data-chart-panel="heatmap-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Azimuth x Elevation Gain Heatmap</h2>
+            <div class="panel-meta" id="meta-heatmap">Click plot to sync 2D polar slice angles</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="heatmap" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="heatmap" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="heatmap" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="heatmap" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="viewport-wrap short" id="wrap-heatmap">
+          <canvas id="canvas-heatmap"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-heatmap">Hover for exact spherical gain; click to move slice crosshairs.</span>
+        </div>
+      </article>
+
+      <article class="panel span-6" data-chart-panel="skywave-2d">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Ionospheric Skywave Skip Profile</h2>
+            <div class="panel-meta" id="meta-skywave">Curved-Earth single-hop geometry (E, F1, F2 layers)</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn" data-chart="skywave" data-action="zoom-in">Zoom In</button>
+            <button type="button" class="btn" data-chart="skywave" data-action="zoom-out">Zoom Out</button>
+            <button type="button" class="btn" data-chart="skywave" data-action="reset">Reset</button>
+            <button type="button" class="btn" data-chart="skywave" data-action="auto-rotate" aria-pressed="false">Auto-Rotate</button>
+          </div>
+        </div>
+        <div class="viewport-wrap short" id="wrap-skywave">
+          <canvas id="canvas-skywave"></canvas>
+        </div>
+        <div class="readout-bar">
+          <span id="readout-skywave">Auto-Rotate sweeps elevation angle from 0 to 90 deg.</span>
+          <span class="legend-inline">
+            <span><i class="swatch" style="background:#0D9488"></i>E (110 km)</span>
+            <span><i class="swatch" style="background:#4F46E5"></i>F1 (210 km)</span>
+            <span><i class="swatch" style="background:#D97706"></i>F2 (300 km)</span>
+          </span>
+        </div>
+      </article>
+
+      <article class="panel span-12">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Multi-Band Harmonics and Skywave Layers</h2>
+            <div class="panel-meta">Harmonic orders and single-hop range</div>
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-harmonics">
+            <thead>
+              <tr>
+                <th class="num">Order</th>
+                <th class="num">Freq (MHz)</th>
+                <th>Band</th>
+                <th>Status</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="data-table-wrap" style="margin-top:8px;">
+          <table class="data-table" id="table-skywave">
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th class="num">Height (km)</th>
+                <th class="num">Peak 1-Hop (km / mi)</th>
+                <th class="num">Peak 2-Hop (km)</th>
+                <th class="num">-6 dB Span (km)</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section class="bento-grid hidden" id="panel-library" role="tabpanel" aria-labelledby="tab-btn-library">
+      <article class="panel span-6">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Antenna Design Library</h2>
+            <div class="panel-meta">Predefined and custom JSON designs (one file per design)</div>
+          </div>
+          <div class="library-filters">
+            <select id="lib-filter-band" aria-label="Filter library table by band"></select>
+            <input type="text" id="lib-filter-search" placeholder="Search name or tag..." style="width:160px;">
+          </div>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table" id="table-library">
+            <thead>
+              <tr>
+                <th>Design Name</th>
+                <th>Source</th>
+                <th>Topology</th>
+                <th>Band / Freq</th>
+                <th class="num">Power</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="panel span-6">
+        <div class="panel-header">
+          <div class="panel-title-wrap">
+            <h2 class="panel-title">Engineering Exports and Provenance</h2>
+            <div class="panel-meta">NEC-2 (.nec), Touchstone (.s1p), shareable Design JSON, and provenance</div>
+          </div>
+          <div class="toolbar">
+            <button type="button" class="btn active" id="tab-exp-nec">NEC-2</button>
+            <button type="button" class="btn" id="tab-exp-s1p">Touchstone .s1p</button>
+            <button type="button" class="btn" id="tab-exp-json">Design JSON</button>
+            <button type="button" class="btn" id="tab-exp-prov">Provenance</button>
+            <button type="button" class="btn" id="btn-copy-export">Copy</button>
+            <button type="button" class="btn primary" id="btn-download-export">Download</button>
+          </div>
+        </div>
+        <pre class="export-preview" id="export-preview"></pre>
+      </article>
+    </section>
+
+    <footer class="footer-note">
+      <span id="footer-provenance">Analytical electromagnetic model output.</span>
+      <span>Verify RF safety distances, local band limits, and full NEC-4/NEC-2 terrain coupling before constructing permanent installations.</span>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop hidden" id="delete-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <div class="modal-card">
+      <div class="panel-header">
+        <div class="panel-title-wrap">
+          <h2 class="panel-title" id="delete-modal-title">Confirm Antenna Deletion</h2>
+          <div class="panel-meta" id="delete-modal-meta">-</div>
+        </div>
+      </div>
+      <p class="modal-body" id="delete-modal-desc">This action cannot be undone.</p>
+      <div class="field">
+        <label for="input-delete-confirm">Type <code>yes</code> to confirm deletion</label>
+        <input type="text" id="input-delete-confirm" autocomplete="off" spellcheck="false" placeholder="yes">
+      </div>
+      <div class="toolbar editor-actions">
+        <button type="button" class="btn" id="btn-delete-cancel">Cancel</button>
+        <button type="button" class="btn danger-solid" id="btn-delete-confirm" disabled>Delete Design</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.__ANTENNA_DATA__ = __INLINE_DATA_JSON__;</script>
+  <script>/*__INLINE_RENDERER3D__*/</script>
+  <script>/*__INLINE_CHARTS2D__*/</script>
+  <script>/*__INLINE_APP__*/</script>
+</body>
+</html>

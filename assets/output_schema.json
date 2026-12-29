@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/antenna-designer/output_schema.json",
+  "title": "Antenna Simulation Output Bundle",
+  "description": "Empirical output schema produced by scripts/em_physics.py and embedded into dashboard.html.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "provenance",
+    "config",
+    "summary",
+    "geometry",
+    "pattern",
+    "sweep",
+    "matching",
+    "power_budget",
+    "rf_safety",
+    "current_profile",
+    "skywave",
+    "harmonics",
+    "diagnostics"
+  ],
+  "properties": {
+    "schema_version": { "type": "string" },
+    "provenance": {
+      "type": "object",
+      "required": ["engine", "engine_version", "generated_utc", "catalog_version", "solver_method"]
+    },
+    "config": { "type": "object" },
+    "summary": {
+      "type": "object",
+      "required": [
+        "wavelength_m",
+        "wavelength_ft",
+        "height_lambda",
+        "peak_gain_dbi",
+        "peak_gain_dbd",
+        "takeoff_angle_deg",
+        "peak_azimuth_deg",
+        "feed_r_ohm",
+        "feed_x_ohm",
+        "vswr",
+        "return_loss_db",
+        "radiation_efficiency_pct",
+        "fb_ratio_db",
+        "fs_ratio_db",
+        "hpbw_azimuth_deg",
+        "hpbw_elevation_deg",
+        "bw_2_1_khz",
+        "bw_3_1_khz",
+        "propagation_capture_pct"
+      ]
+    },
+    "geometry": { "type": "object" },
+    "pattern": { "type": "object" },
+    "sweep": { "type": "object" },
+    "matching": { "type": "object" },
+    "power_budget": { "type": "object" },
+    "rf_safety": { "type": "object" },
+    "current_profile": { "type": "object" },
+    "skywave": { "type": "object" },
+    "harmonics": { "type": "array" },
+    "diagnostics": { "type": "array" },
+    "exports": { "type": "object" }
+  }
+}

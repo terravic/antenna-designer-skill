@@ -1,0 +1,20 @@
+{
+  "station_label": "SYNTH-DIPOLE-40M-01",
+  "antenna_type": "dipole",
+  "band": "40m",
+  "frequency_mhz": 7.15,
+  "height_m": 20.96,
+  "power_watts": 100,
+  "mode": "SSB",
+  "ground_type": "average",
+  "propagation_mode": "regional",
+  "feedline_type": "LMR-400",
+  "feedline_length_m": 25.0,
+  "wire_gauge": "AWG_14",
+  "azimuth_deg": 0.0,
+  "compare": {
+    "antenna_type": "inverted_v",
+    "height_m": 15.0,
+    "apex_angle_deg": 120.0
+  }
+}

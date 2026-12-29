@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/antenna-designer/design_schema.json",
+  "title": "Shareable Antenna Design or Library Bundle",
+  "description": "Standard JSON format for storing and sharing single predefined/custom antenna designs or multi-design bundles.",
+  "oneOf": [
+    { "$ref": "#/$defs/antennaDesign" },
+    { "$ref": "#/$defs/antennaDesignBundle" }
+  ],
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,62}$"
+    },
+    "tag": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,23}$"
+    },
+    "utcTimestamp": {
+      "type": "string",
+      "format": "date-time",
+      "minLength": 20,
+      "maxLength": 20,
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$"
+    },
+    "antennaDesign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "kind", "id", "name", "config"],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "kind": { "type": "string", "const": "antenna-design" },
+        "id": { "$ref": "#/$defs/slug" },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[ -;=?-~]+$"
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500,
+          "default": ""
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 12,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/tag" },
+          "default": []
+        },
+        "derived_from": {
+          "oneOf": [
+            { "$ref": "#/$defs/slug" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "created_utc": { "$ref": "#/$defs/utcTimestamp" },
+        "updated_utc": { "$ref": "#/$defs/utcTimestamp" },
+        "config": { "$ref": "input_schema.json" }
+      }
+    },
+    "antennaDesignBundle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "kind", "designs"],
+      "properties": {
+        "schema_version": { "type": "string", "const": "1.0.0" },
+        "kind": { "type": "string", "const": "antenna-design-bundle" },
+        "exported_utc": { "$ref": "#/$defs/utcTimestamp" },
+        "designs": {
+          "type": "array",
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/antennaDesign" }
+        }
+      }
+    }
+  }
+}

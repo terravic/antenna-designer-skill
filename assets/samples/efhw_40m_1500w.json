@@ -1,0 +1,15 @@
+{
+  "station_label": "SYNTH-EFHW-40M-04",
+  "antenna_type": "efhw",
+  "band": "40m",
+  "frequency_mhz": 7.074,
+  "height_m": 14.0,
+  "power_watts": 1500,
+  "mode": "FT8",
+  "ground_type": "poor",
+  "propagation_mode": "general",
+  "feedline_type": "LMR-400",
+  "feedline_length_m": 20.0,
+  "wire_gauge": "AWG_12",
+  "azimuth_deg": 90.0
+}

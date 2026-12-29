@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "antenna-design",
+  "id": "inverted-v-30m-ref",
+  "name": "30m Inverted-V Dipole",
+  "description": "Single-support 120 deg apex inverted-V dipole tuned for 30m.",
+  "tags": [
+    "hf",
+    "30m",
+    "wire",
+    "inverted-v"
+  ],
+  "derived_from": null,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "updated_utc": "2026-12-15T00:00:00Z",
+  "config": {
+    "station_label": "SYNTH-INVV-30M",
+    "antenna_type": "inverted_v",
+    "band": "30m",
+    "frequency_mhz": 10.125,
+    "height_m": 10.36,
+    "power_watts": 100.0,
+    "mode": "CW",
+    "ground_type": "average",
+    "propagation_mode": "dx",
+    "feedline_type": "LMR-400",
+    "feedline_length_m": 20.0,
+    "wire_gauge": "AWG_14",
+    "azimuth_deg": 0.0,
+    "yagi_elements": 3,
+    "radial_count": 16,
+    "apex_angle_deg": 120.0,
+    "nvis_reflector": false,
+    "loop_orientation": "horizontal",
+    "velocity_factor": 0.95,
+    "system_z0_ohm": 50.0,
+    "sweep_points": 101,
+    "grid_step_deg": 5
+  }
+}

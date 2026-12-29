@@ -1,0 +1,15 @@
+{
+  "station_label": "SYNTH-NVIS-80M-02",
+  "antenna_type": "nvis",
+  "band": "80m",
+  "frequency_mhz": 3.85,
+  "height_m": 12.0,
+  "power_watts": 100,
+  "mode": "SSB",
+  "ground_type": "average",
+  "propagation_mode": "nvis",
+  "feedline_type": "RG-213",
+  "feedline_length_m": 20.0,
+  "wire_gauge": "AWG_14",
+  "nvis_reflector": true
+}

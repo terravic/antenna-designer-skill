@@ -1,0 +1,21 @@
+{
+  "station_label": "SYNTH-YAGI-20M-03",
+  "antenna_type": "yagi",
+  "band": "20m",
+  "frequency_mhz": 14.175,
+  "height_m": 15.0,
+  "power_watts": 500,
+  "mode": "CW",
+  "ground_type": "good",
+  "propagation_mode": "dx",
+  "feedline_type": "LMR-400",
+  "feedline_length_m": 30.0,
+  "wire_gauge": "AL_25_4MM",
+  "azimuth_deg": 45.0,
+  "yagi_elements": 3,
+  "compare": {
+    "antenna_type": "dipole",
+    "height_m": 15.0,
+    "azimuth_deg": 45.0
+  }
+}

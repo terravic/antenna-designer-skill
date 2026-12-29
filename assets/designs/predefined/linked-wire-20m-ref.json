@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "antenna-design",
+  "id": "linked-wire-20m-ref",
+  "name": "20m Linked Wire (End-Fed 49:1)",
+  "description": "Fixed 20.2 m adjustable linked wire (End-Fed 49:1) with plastic insulator connector set to 10.00 m active length for 20m.",
+  "tags": [
+    "hf",
+    "20m",
+    "linked-wire",
+    "portable"
+  ],
+  "derived_from": null,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "updated_utc": "2026-12-15T00:00:00Z",
+  "config": {
+    "station_label": "SYNTH-LINK-20M",
+    "antenna_type": "linked_wire",
+    "band": "20m",
+    "frequency_mhz": 14.175,
+    "height_m": 9.0,
+    "power_watts": 20.0,
+    "mode": "SSB",
+    "ground_type": "average",
+    "propagation_mode": "dx",
+    "feedline_type": "RG-8X",
+    "feedline_length_m": 10.0,
+    "wire_gauge": "AWG_18",
+    "azimuth_deg": 0.0,
+    "yagi_elements": 3,
+    "radial_count": 16,
+    "apex_angle_deg": 120.0,
+    "nvis_reflector": false,
+    "loop_orientation": "horizontal",
+    "velocity_factor": 0.95,
+    "system_z0_ohm": 50.0,
+    "sweep_points": 101,
+    "grid_step_deg": 5,
+    "linked_feed_mode": "end_fed",
+    "linked_total_length_m": 20.2,
+    "linked_active_length_m": 10.0,
+    "linked_insulator_gap_m": 0.025,
+    "linked_tap_positions_m": [
+      5.0,
+      5.68,
+      6.66,
+      7.82,
+      10.0,
+      14.0,
+      19.85
+    ]
+  }
+}

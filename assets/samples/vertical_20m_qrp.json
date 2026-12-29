@@ -1,0 +1,15 @@
+{
+  "station_label": "SYNTH-VERT-20M-05",
+  "antenna_type": "vertical",
+  "band": "20m",
+  "frequency_mhz": 14.06,
+  "height_m": 0.0,
+  "power_watts": 5,
+  "mode": "CW",
+  "ground_type": "salt_water",
+  "propagation_mode": "dx",
+  "feedline_type": "RG-8X",
+  "feedline_length_m": 10.0,
+  "wire_gauge": "AL_12_7MM",
+  "radial_count": 32
+}

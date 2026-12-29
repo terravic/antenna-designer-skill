@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "antenna-design",
+  "id": "dipole-17m-ref",
+  "name": "17m Half-Wave Dipole",
+  "description": "Balanced horizontal half-wave dipole tuned for 17m over average ground.",
+  "tags": [
+    "hf",
+    "17m",
+    "wire",
+    "dipole"
+  ],
+  "derived_from": null,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "updated_utc": "2026-12-15T00:00:00Z",
+  "config": {
+    "station_label": "SYNTH-DIPOLE-17M",
+    "antenna_type": "dipole",
+    "band": "17m",
+    "frequency_mhz": 18.118,
+    "height_m": 8.27,
+    "power_watts": 100.0,
+    "mode": "SSB",
+    "ground_type": "average",
+    "propagation_mode": "dx",
+    "feedline_type": "LMR-400",
+    "feedline_length_m": 20.0,
+    "wire_gauge": "AWG_14",
+    "azimuth_deg": 0.0,
+    "yagi_elements": 3,
+    "radial_count": 16,
+    "apex_angle_deg": 120.0,
+    "nvis_reflector": false,
+    "loop_orientation": "horizontal",
+    "velocity_factor": 0.95,
+    "system_z0_ohm": 50.0,
+    "sweep_points": 101,
+    "grid_step_deg": 5
+  }
+}

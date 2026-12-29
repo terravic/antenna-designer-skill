@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "antenna-design",
+  "id": "yagi-20m-dual-driven-ref",
+  "name": "20m 4-El Dual-Driven Yagi",
+  "description": "Experimental 4-element Yagi with two phased driven elements (wideband log-cell style), reflector, and director.",
+  "tags": [
+    "hf",
+    "20m",
+    "yagi",
+    "dual-driven",
+    "dx"
+  ],
+  "derived_from": null,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "updated_utc": "2026-12-15T00:00:00Z",
+  "config": {
+    "station_label": "SYNTH-YAGIDD-20M",
+    "antenna_type": "yagi",
+    "band": "20m",
+    "frequency_mhz": 14.175,
+    "height_m": 15.0,
+    "power_watts": 100.0,
+    "mode": "CW",
+    "ground_type": "good",
+    "propagation_mode": "dx",
+    "feedline_type": "LMR-400",
+    "feedline_length_m": 20.0,
+    "wire_gauge": "AL_25_4MM",
+    "azimuth_deg": 0.0,
+    "yagi_elements": 4,
+    "radial_count": 16,
+    "apex_angle_deg": 120.0,
+    "nvis_reflector": false,
+    "loop_orientation": "horizontal",
+    "velocity_factor": 0.95,
+    "system_z0_ohm": 50.0,
+    "sweep_points": 101,
+    "grid_step_deg": 5,
+    "yagi_match_ratio": "auto",
+    "yagi_custom_elements": [
+      {
+        "name": "Reflector",
+        "role": "reflector",
+        "length_m": 10.532,
+        "position_m": -4.23,
+        "diameter_mm": 25.4,
+        "feed_amp": 1.0,
+        "feed_phase_deg": 0.0
+      },
+      {
+        "name": "Driven 1",
+        "role": "driven",
+        "length_m": 9.94,
+        "position_m": 0.0,
+        "diameter_mm": 25.4,
+        "feed_amp": 1.0,
+        "feed_phase_deg": 0.0
+      },
+      {
+        "name": "Driven 2",
+        "role": "driven",
+        "length_m": 9.475,
+        "position_m": 1.692,
+        "diameter_mm": 25.4,
+        "feed_amp": 1.0,
+        "feed_phase_deg": -25.0
+      },
+      {
+        "name": "Director 1",
+        "role": "director",
+        "length_m": 9.221,
+        "position_m": 5.922,
+        "diameter_mm": 19.05,
+        "feed_amp": 1.0,
+        "feed_phase_deg": 0.0
+      }
+    ]
+  }
+}

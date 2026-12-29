@@ -1,0 +1,41 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "antenna-design",
+  "id": "yagi-40m-2el-ref",
+  "name": "40m 2-Element Yagi-Uda",
+  "description": "Compact 2-element reflector-driven 40m Yagi beam at 22 m height.",
+  "tags": [
+    "hf",
+    "40m",
+    "yagi",
+    "dx"
+  ],
+  "derived_from": null,
+  "created_utc": "2026-12-15T00:00:00Z",
+  "updated_utc": "2026-12-15T00:00:00Z",
+  "config": {
+    "station_label": "SYNTH-YAGI2-40M",
+    "antenna_type": "yagi",
+    "band": "40m",
+    "frequency_mhz": 7.15,
+    "height_m": 22.0,
+    "power_watts": 100.0,
+    "mode": "CW",
+    "ground_type": "good",
+    "propagation_mode": "dx",
+    "feedline_type": "LMR-400",
+    "feedline_length_m": 20.0,
+    "wire_gauge": "AL_25_4MM",
+    "azimuth_deg": 0.0,
+    "yagi_elements": 2,
+    "radial_count": 16,
+    "apex_angle_deg": 120.0,
+    "nvis_reflector": false,
+    "loop_orientation": "horizontal",
+    "velocity_factor": 0.95,
+    "system_z0_ohm": 50.0,
+    "sweep_points": 101,
+    "grid_step_deg": 5,
+    "yagi_match_ratio": "1:1"
+  }
+}
