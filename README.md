@@ -8,6 +8,8 @@ SKILL-compliant harnesses) that models amateur radio antennas and generates an
 interactive 3D and 2D engineering dashboard (`dashboard.html`) together with
 NEC-2 (`.nec`), Touchstone (`.s1p`), and JSON exports.
 
+![Antenna Designer dashboard showing the 40m half-wave dipole 3D radiation pattern, KPI cards, and compliance diagnostics](assets/images/dashboard-preview.png)
+
 Built for Amateur Extra class technical depth while remaining accessible through
 plain-language prompts, the skill lets operators evaluate candidate designs
 before cutting wire or raising a mast:
